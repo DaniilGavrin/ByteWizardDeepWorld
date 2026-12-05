@@ -8,6 +8,8 @@ public final class DimensionExtension {
     private DimensionExtension() {}
 
     public static DimensionType extend(DimensionType original) {
+        // Registry construction must not proceed with guessed configuration.
+        if (!Config.SPEC.isLoaded()) throw new IllegalStateException("DeepWorld common config not loaded before dimension registry");
         if (!Config.EXTEND.get()) return original;
         int target = Config.MIN_Y.get();
         if (Math.floorMod(target, 16) != 0) {

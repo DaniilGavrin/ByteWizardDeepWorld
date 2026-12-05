@@ -4,7 +4,8 @@
   "package": "ru.bytewizard.deepworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "RegistryDataLoaderMixin"
+    "RegistryDataLoaderMixin",
+    "ChunkSerializerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

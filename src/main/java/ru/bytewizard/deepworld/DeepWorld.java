@@ -11,6 +11,8 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import ru.bytewizard.deepworld.dimension.DepthGuard;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -37,6 +39,11 @@ public final class DeepWorld {
         ATTACHMENTS.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC, "bytewizard-deepworld.toml");
         NeoForge.EVENT_BUS.register(this);
+    }
+
+    @SubscribeEvent
+    public void beforeStart(ServerAboutToStartEvent event) {
+        DepthGuard.check(event.getServer());
     }
 
     @SubscribeEvent
